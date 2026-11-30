@@ -70,8 +70,14 @@ let DIAG_LIMIT = 6000
 // remove, so a B column for them would be A measured twice.
 let COND_SHIPPED = "shipped"
 let COND_UNMENTIONED = "unmentioned"
-let CONDITIONS = [COND_SHIPPED, COND_UNMENTIONED]
-let DEFAULT_CONDITIONS = CONDITIONS
+// bare: the Almide notes replaced by one line of the same kind the other
+// plugins send (standard library only, how the file is built) — no syntax,
+// no stdlib listing, no cheatsheet. It asks what the model writes from what
+// it already knows, on the same footing as Zig, MoonBit and Gleam.
+let COND_BARE = "bare"
+let BARE_NOTES = "Use only the standard library. Your code and the driver are one file, built with `almide build`."
+let CONDITIONS = [COND_SHIPPED, COND_UNMENTIONED, COND_BARE]
+let DEFAULT_CONDITIONS = [COND_SHIPPED, COND_UNMENTIONED]
 
 // ── Options ──
 
@@ -130,6 +136,7 @@ fn parse_conditions(names: List[String]) -> List[String]! = {
 // The plugin a condition runs: B changes only the Almide notes.
 fn plugin_for(p: Plugin, cond: String) -> Plugin =
   if cond == COND_UNMENTIONED and p.name == "almide" then { ...p, notes: prompts.without_effect_notes(p.notes) }
+  else if cond == COND_BARE and p.name == "almide" then { ...p, notes: BARE_NOTES }
   else p
 
 // The (condition, plugin) legs one language runs, per task, in this order.
@@ -475,6 +482,7 @@ fn arm_saturated(a: List[LResult], b: List[LResult]) -> Bool = {
 let AB_WHAT = [
   (COND_SHIPPED, "the Almide notes as every run sends them, which teach the effect discipline"),
   (COND_UNMENTIONED, "the same notes with every effect sentence removed (prompts.without_effect_notes); signatures, user prompt, retry prompt, model, sampling and the compiler unchanged"),
+  (COND_BARE, "the notes replaced by one line like the other languages' (standard library only, one file built with `almide build`): no syntax, no stdlib listing; signatures, user prompt, retry prompt, model, sampling and the compiler unchanged"),
 ]
 
 fn what_of(cond: String) -> String =
