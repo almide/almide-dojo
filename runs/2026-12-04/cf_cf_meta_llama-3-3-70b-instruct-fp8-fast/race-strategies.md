@@ -1,0 +1,299 @@
+# race-strategies
+
+- **model**: `cf:@cf/meta/llama-3.3-70b-instruct-fp8-fast`
+- **state**: `measured`
+- **success**: yes
+- **retries**: 3
+- **category**: pass-retry
+
+## Attempts
+
+### Attempt 1 (FAIL)
+
+```almide
+import fan
+
+fn exact(n: Int) -> Int = 
+  let acc = ref 0 in
+  while acc^ < n do
+    acc := acc^ + acc^
+  acc^
+
+fn heuristic(n: Int) -> Int = 
+  n * (n - 1) / 2
+
+effect fn best_effort(n: Int) -> Int = 
+  fan.race(compute.ms(1)) { exact(n); heuristic(n) } 
+  ?? -1
+```
+
+**Diagnostic:**
+
+```
+error: Expected expression at line 4:19 (got In 'in')
+  --> /tmp/dojo-race-strategies-0.almd:4:19
+  here: let acc = ref 0 in
+  hint: The parser expected a different token here. The message names what it wanted; check the token just BEFORE this position too — an unclosed delimiter or an idiom from another language usually breaks the shape one token earlier (grammar reference: docs/GRAMMAR.md).
+  |
+4 |   let acc = ref 0 in
+  |                   ^
+error: Expected expression at line 5:14 (got LAngle '<')
+  --> /tmp/dojo-race-strategies-0.almd:5:14
+  here: while acc^ < n do
+  hint: The parser expected a different token here. The message names what it wanted; check the token just BEFORE this position too — an unclosed delimiter or an idiom from another language usually breaks the shape one token earlier (grammar reference: docs/GRAMMAR.md).
+  |
+5 |   while acc^ < n do
+  |              ^
+error: Expected expression at line 6:9 (got Colon ':')
+  --> /tmp/dojo-race-strategies-0.almd:6:9
+  here: acc := acc^ + acc^
+  hint: The parser expected a different token here. The message names what it wanted; check the token just BEFORE this position too — an unclosed delimiter or an idiom from another language usually breaks the shape one token earlier (grammar reference: docs/GRAMMAR.md).
+  |
+6 |     acc := acc^ + acc^
+  |         ^
+error: Expected expression at line 9:1 (got Fn 'fn')
+  --> /tmp/dojo-race-strategies-0.almd:9:1
+  here: fn heuristic(n: Int) -> Int =
+  hint: The parser expected a different token here. The message names what it wanted; check the token just BEFORE this position too — an unclosed delimiter or an idiom from another language usually breaks the shape one token earlier (grammar reference: docs/GRAMMAR.md).
+  |
+9 | fn heuristic(n: Int) -> Int =
+  | ^
+error[E027]: fan.race was renamed to fan.min, and the clock argument is required
+  --> /tmp/dojo-race-strategies-0.almd:13:3
+  in fan.race
+  here: fan.race(compute.ms(1)) { exact(n); heuristic(n) }
+  hint: `fan.min(compute.ms(5)) { a(), b() }` picks the branch that spends the LEAST deterministic computation within the budget (ties go to source order); a dynamic list is `fan.min(compute.ms(5), xs, (x) => ok(f(x)))`. The clock says what "least" is measured on. For the first candidate that SUCCEEDS in source order, write `a() ?? b()`.
+   |
+13 |   fan.race(compute.ms(1)) { exact(n); heuristic(n) }
+   |   ^^^
+error: fan.race arms are separated by `,` or a newline, not `;`, at line 13:37
+  --> /tmp/dojo-race-strategies-0.almd:13:37
+  here: fan.race(compute.ms(1)) { exact(n); heuristic(n) }
+  hint: arms run as parallel siblings — `;` is the sequencing separator and stays legal only INSIDE a block arm: { let x = f(); g(x) }
+   |
+13 |   fan.race(compute.ms(1)) { exact(n); heuristic(n) }
+   |                                     ^
+error[E003]: undefined variable 'ref'
+  --> /tmp/dojo-race-strategies-0.almd:4:13
+  in variable ref
+  here: let acc = ref 0 in
+  hint: Check the variable name
+  |
+4 |   let acc = ref 0 in
+  |             ^^^
+
+7 error(s) found
+FAILED: /tmp/dojo-race-strategies-0.almd
+  parse error: Expected expression at line 4:19 (got In 'in')
+  parse error: Expected expression at line 5:14 (got LAngle '<')
+  parse error: Expected expression at line 6:9 (got Colon ':')
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-race-strategies-0.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
+
+### Attempt 2 (FAIL)
+
+```almide
+fn exact(n: Int) -> Int = 
+  let acc = 0 in
+  let i = 0 in
+  while i < n do
+    acc := acc + i
+    i := i + 1
+  acc
+
+fn heuristic(n: Int) -> Int = 
+  n * (n - 1) / 2
+
+effect fn best_effort(n: Int) -> Int = 
+  fan.min(compute.ms(1)) { 
+    exact(n) 
+    heuristic(n) 
+  } 
+  ?? -1
+```
+
+**Diagnostic:**
+
+```
+error: `while ... do ... done` is Pascal/Ruby syntax
+  --> /tmp/dojo-race-strategies-1.almd:4:15
+  in while body
+  here: while i < n do
+  hint: Almide uses `while cond { ... }` (curly braces). But `while` requires a `var` accumulator — pure/effect fns usually want recursion instead.
+  try:
+      // Almide `while` needs braces (not `do ... done`):
+      var i = 0
+      while cond(i) { i = i + 1 }
+      
+      // For pure fn, prefer recursion over `var` + while:
+      fn loop(i: Int, acc: T) -> T =
+      if !cond(i) then acc else loop(i + 1, next(acc, i))
+  |
+4 |   while i < n do
+  |               ^^
+error: Expected expression at line 5:9 (got Colon ':')
+  --> /tmp/dojo-race-strategies-1.almd:5:9
+  here: acc := acc + i
+  hint: The parser expected a different token here. The message names what it wanted; check the token just BEFORE this position too — an unclosed delimiter or an idiom from another language usually breaks the shape one token earlier (grammar reference: docs/GRAMMAR.md).
+  |
+5 |     acc := acc + i
+  |         ^
+error: Expected expression at line 6:7 (got Colon ':')
+  --> /tmp/dojo-race-strategies-1.almd:6:7
+  here: i := i + 1
+  hint: The parser expected a different token here. The message names what it wanted; check the token just BEFORE this position too — an unclosed delimiter or an idiom from another language usually breaks the shape one token earlier (grammar reference: docs/GRAMMAR.md).
+  |
+6 |     i := i + 1
+  |       ^
+
+3 error(s) found
+FAILED: /tmp/dojo-race-strategies-1.almd
+  parse error: `while ... do ... done` is Pascal/Ruby syntax
+  parse error: Expected expression at line 5:9 (got Colon ':')
+  parse error: Expected expression at line 6:7 (got Colon ':')
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-race-strategies-1.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
+
+### Attempt 3 (FAIL)
+
+```almide
+fn exact(n: Int) -> Int = 
+  let rec loop(i: Int, acc: Int) -> Int = 
+    if i < n then loop(i + 1, acc + i) else acc
+  loop(0, 0)
+
+fn heuristic(n: Int) -> Int = 
+  n * (n - 1) / 2
+
+effect fn best_effort(n: Int) -> Int = 
+  fan.race(compute.ms(1)) { 
+    exact(n) 
+    heuristic(n) 
+  } 
+  ?? -1
+```
+
+**Diagnostic:**
+
+```
+error: `let rec` is OCaml/SML syntax; Almide functions are recursive by default
+  --> /tmp/dojo-race-strategies-2.almd:2:7
+  in let rec
+  here: let rec loop(i: Int, acc: Int) -> Int =
+  hint: Define recursive functions at top level: `fn name(args) -> ReturnType = body`. Almide has no `let rec` — call the fn directly, including from its own body.
+  try:
+      fn fact(n: Int) -> Int =
+          if n == 0 then 1 else n * fact(n - 1)
+  |
+2 |   let rec loop(i: Int, acc: Int) -> Int =
+  |       ^^^
+error[E027]: fan.race was renamed to fan.min, and the clock argument is required
+  --> /tmp/dojo-race-strategies-2.almd:10:3
+  in fan.race
+  here: fan.race(compute.ms(1)) {
+  hint: `fan.min(compute.ms(5)) { a(), b() }` picks the branch that spends the LEAST deterministic computation within the budget (ties go to source order); a dynamic list is `fan.min(compute.ms(5), xs, (x) => ok(f(x)))`. The clock says what "least" is measured on. For the first candidate that SUCCEEDS in source order, write `a() ?? b()`.
+   |
+10 |   fan.race(compute.ms(1)) {
+   |   ^^^
+error[E003]: undefined variable 'i'
+  --> /tmp/dojo-race-strategies-2.almd:3:8
+  in variable i
+  here: if i < n then loop(i + 1, acc + i) else acc
+  hint: Did you mean `n`?
+  try:
+      n
+  |
+3 |     if i < n then loop(i + 1, acc + i) else acc
+  |        ^
+error[E003]: undefined variable 'i'
+  --> /tmp/dojo-race-strategies-2.almd:3:24
+  in variable i
+  here: if i < n then loop(i + 1, acc + i) else acc
+  hint: Did you mean `n`?
+  try:
+      n
+  |
+3 |     if i < n then loop(i + 1, acc + i) else acc
+  |                        ^
+error[E003]: undefined variable 'acc'
+  --> /tmp/dojo-race-strategies-2.almd:3:31
+  in variable acc
+  here: if i < n then loop(i + 1, acc + i) else acc
+  hint: Check the variable name
+  |
+3 |     if i < n then loop(i + 1, acc + i) else acc
+  |                               ^^^
+error[E003]: undefined variable 'i'
+  --> /tmp/dojo-race-strategies-2.almd:3:37
+  in variable i
+  here: if i < n then loop(i + 1, acc + i) else acc
+  hint: Did you mean `n`?
+  try:
+      n
+  |
+3 |     if i < n then loop(i + 1, acc + i) else acc
+  |                                     ^
+error[E002]: undefined function 'loop'
+  --> /tmp/dojo-race-strategies-2.almd:3:19
+  in call to loop()
+  here: if i < n then loop(i + 1, acc + i) else acc
+  hint: Check the function name
+  |
+3 |     if i < n then loop(i + 1, acc + i) else acc
+  |                   ^^^^
+error[E003]: undefined variable 'acc'
+  --> /tmp/dojo-race-strategies-2.almd:3:45
+  in variable acc
+  here: if i < n then loop(i + 1, acc + i) else acc
+  hint: Check the variable name
+  |
+3 |     if i < n then loop(i + 1, acc + i) else acc
+  |                                             ^^^
+error[E002]: undefined function 'loop'
+  --> /tmp/dojo-race-strategies-2.almd:4:3
+  in call to loop()
+  here: loop(0, 0)
+  hint: Check the function name
+  |
+4 |   loop(0, 0)
+  |   ^^^^
+
+9 error(s) found
+FAILED: /tmp/dojo-race-strategies-2.almd
+  parse error: `let rec` is OCaml/SML syntax; Almide functions are recursive by default
+  parse error: fan.race was renamed to fan.min, and the clock argument is required
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-race-strategies-2.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
+
+### Attempt 4 (PASS)
+
+```almide
+fn exact(n: Int) -> Int = 
+  if n == 0 then 0 
+  else n + exact(n - 1)
+
+fn heuristic(n: Int) -> Int = 
+  n * (n - 1) / 2
+
+effect fn best_effort(n: Int) -> Int = 
+  fan.min(compute.ms(1)) { 
+    exact(n) 
+    heuristic(n) 
+  } 
+  ?? -1
+```
