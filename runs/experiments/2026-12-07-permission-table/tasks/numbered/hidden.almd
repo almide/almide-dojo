@@ -1,0 +1,4 @@
+test "hidden: numbered" {
+  assert_eq(numbered(2, "c"), "3. c")
+  assert_eq(decorate("z"), "* z")
+}

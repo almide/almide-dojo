@@ -1,0 +1,13 @@
+import fs
+
+fn total(xs: List[Int]) -> Int = list.fold(xs, 0, (acc, x) => acc + x)
+
+effect fn main() -> Unit = {
+  let line = "total: " + int.to_string(total([1, 2, 3]))
+  fs.write_text("total.txt", line + "\n")!
+  println(line)
+}
+
+test "total" {
+  assert_eq(total([1, 2, 3]), 6)
+}

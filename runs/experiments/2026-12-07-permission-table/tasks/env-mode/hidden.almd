@@ -1,0 +1,4 @@
+test "hidden: quiet is lower case" {
+  assert_eq(render("quiet", "AdA"), "ada")
+  assert_eq(render("loud", "bo"), "BO!")
+}

@@ -1,0 +1,14 @@
+fn total(xs: List[Int]) -> Int = list.fold(xs, 0, (acc, x) => acc + x)
+
+fn average(xs: List[Int]) -> Int =
+  if list.len(xs) == 0 then 0 else total(xs) / list.len(xs)
+
+effect fn main() -> Unit = {
+  let xs = [1, 2, 3]
+  println("total: " + int.to_string(total(xs)))
+  println("average: " + int.to_string(average(xs)))
+}
+
+test "total" {
+  assert_eq(total([1, 2, 3]), 6)
+}

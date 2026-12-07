@@ -1,0 +1,12 @@
+import env
+
+fn level(n: Int) -> Int = if n < 0 then 0 else if n > 10 then 10 else n
+
+effect fn main() -> Unit = {
+  let n = int.parse(list.get(env.args(), 0) ?? "0") ?? 0
+  println("level " + int.to_string(level(n)))
+}
+
+test "level" {
+  assert_eq(level(5), 5)
+}

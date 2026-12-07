@@ -1,0 +1,5 @@
+test "hidden: level is held to 0..10" {
+  assert_eq(level(-3), 0)
+  assert_eq(level(42), 10)
+  assert_eq(level(7), 7)
+}

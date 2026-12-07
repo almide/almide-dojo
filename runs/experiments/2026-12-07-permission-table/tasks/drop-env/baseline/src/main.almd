@@ -1,0 +1,12 @@
+import env
+
+fn line(greeting: String, name: String) -> String = greeting + ", " + name
+
+effect fn main() -> Unit = {
+  let greeting = env.get("GREETING") ?? "hello"
+  println(line(greeting, "world"))
+}
+
+test "line" {
+  assert_eq(line("hi", "ada"), "hi, ada")
+}

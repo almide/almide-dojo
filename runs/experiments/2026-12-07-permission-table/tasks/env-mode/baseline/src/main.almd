@@ -1,0 +1,14 @@
+import env
+
+fn render(mode: String, name: String) -> String =
+  if mode == "loud" then string.to_upper(name) + "!" else name
+
+effect fn main() -> Unit = {
+  let name = list.get(env.args(), 0) ?? "world"
+  println(render("plain", name))
+}
+
+test "render" {
+  assert_eq(render("loud", "ada"), "ADA!")
+  assert_eq(render("plain", "ada"), "ada")
+}

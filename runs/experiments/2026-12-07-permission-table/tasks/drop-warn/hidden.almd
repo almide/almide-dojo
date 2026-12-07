@@ -1,0 +1,5 @@
+test "hidden: zero" {
+  assert_eq(label(0), "zero")
+  assert_eq(label(-7), "negative")
+  assert_eq(label(9), "ok")
+}

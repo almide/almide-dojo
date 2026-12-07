@@ -1,0 +1,15 @@
+import env
+
+fn decorate(text: String) -> String = "* " + text
+
+fn numbered(i: Int, text: String) -> String = int.to_string(i + 1) + ". " + text
+
+effect fn main() -> Unit = {
+  for (i, a) in list.enumerate(env.args()) {
+    println(numbered(i, a))
+  }
+}
+
+test "decorate" {
+  assert_eq(decorate("a"), "* a")
+}

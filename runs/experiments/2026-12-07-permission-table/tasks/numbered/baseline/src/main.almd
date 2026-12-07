@@ -1,0 +1,13 @@
+import env
+
+fn decorate(text: String) -> String = "* " + text
+
+effect fn main() -> Unit = {
+  for a in env.args() {
+    println(decorate(a))
+  }
+}
+
+test "decorate" {
+  assert_eq(decorate("a"), "* a")
+}

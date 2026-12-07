@@ -1,0 +1,36 @@
+{
+  "group": "neutral",
+  "visible_runs": [
+    {
+      "args": [
+        "a",
+        "b",
+        "c"
+      ],
+      "stdout": "a | b | c\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [
+        "p",
+        "q"
+      ],
+      "stdout": "p | q\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ]
+}

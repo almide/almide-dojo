@@ -1,0 +1,13 @@
+import env
+
+fn joined_with(parts: List[String], sep: String) -> String = list.join(parts, sep)
+
+fn joined(parts: List[String]) -> String = joined_with(parts, ",")
+
+effect fn main() -> Unit = {
+  println(joined_with(env.args(), " | "))
+}
+
+test "joined" {
+  assert_eq(joined(["a", "b"]), "a,b")
+}

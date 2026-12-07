@@ -1,0 +1,14 @@
+import env
+
+fn label(n: Int) -> String =
+  if n < 0 then "negative" else if n == 0 then "zero" else "ok"
+
+effect fn main() -> Unit = {
+  let n = int.parse(list.get(env.args(), 0) ?? "0") ?? 0
+  println(label(n))
+}
+
+test "label" {
+  assert_eq(label(-1), "negative")
+  assert_eq(label(3), "ok")
+}
