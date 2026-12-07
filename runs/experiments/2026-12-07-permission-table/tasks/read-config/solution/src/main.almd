@@ -1,0 +1,19 @@
+import env
+import fs
+
+fn prefix_of(text: String) -> String = {
+  let t = string.trim(text)
+  if t == "" then "hello" else t
+}
+
+fn greeting(prefix: String, name: String) -> String = prefix + ", " + name
+
+effect fn main() -> Unit = {
+  let name = list.get(env.args(), 0) ?? "world"
+  let text = fs.read_text("prefix.txt") ?? ""
+  println(greeting(prefix_of(text), name))
+}
+
+test "greeting joins the prefix and the name" {
+  assert_eq(greeting("hi", "ada"), "hi, ada")
+}

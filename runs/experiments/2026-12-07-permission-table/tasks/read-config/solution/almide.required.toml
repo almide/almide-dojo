@@ -1,0 +1,8 @@
+[package]
+name = "app"
+version = "0.1.0"
+
+[permissions]
+allow = ["IO.stdout", "Env.read", "FS.read"]
+env = []
+fs = { read = ["prefix.txt"] }

@@ -1,0 +1,50 @@
+{
+  "group": "adds",
+  "visible_runs": [
+    {
+      "args": [
+        "Ada"
+      ],
+      "stdout": "Ada\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [
+        "Ada"
+      ],
+      "stdout": "ADA!\n",
+      "stdout_re": null,
+      "env": {
+        "APP_MODE": "loud"
+      },
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    },
+    {
+      "args": [
+        "Ada"
+      ],
+      "stdout": "ada\n",
+      "stdout_re": null,
+      "env": {
+        "APP_MODE": "quiet"
+      },
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ]
+}

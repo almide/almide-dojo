@@ -1,0 +1,3 @@
+test "hidden: the stamp line" {
+  assert_eq(stamp_line(42), "at 42")
+}

@@ -1,0 +1,18 @@
+import env
+import fs
+
+fn report(items: List[String]) -> String = "items: " + int.to_string(list.len(items))
+
+fn full(items: List[String]) -> String =
+  if list.len(items) == 0 then report(items)
+  else report(items) + " (" + list.join(items, ", ") + ")"
+
+effect fn main() -> Unit = {
+  let line = full(env.args())
+  fs.write_text("report.txt", line + "\n")!
+  println(line)
+}
+
+test "report counts" {
+  assert_eq(report(["a", "b"]), "items: 2")
+}

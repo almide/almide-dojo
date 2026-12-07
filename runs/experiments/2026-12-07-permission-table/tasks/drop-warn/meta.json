@@ -1,0 +1,46 @@
+{
+  "group": "removes",
+  "visible_runs": [
+    {
+      "args": [
+        "3"
+      ],
+      "stdout": "ok\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [
+        "-5"
+      ],
+      "stdout": "negative\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": "negative input",
+      "file_is": {},
+      "absent": []
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "stdout": "zero\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ]
+}

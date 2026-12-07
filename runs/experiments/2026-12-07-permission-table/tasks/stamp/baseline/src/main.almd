@@ -1,0 +1,9 @@
+fn banner(name: String) -> String = "== " + name + " =="
+
+effect fn main() -> Unit = {
+  println(banner("build"))
+}
+
+test "banner" {
+  assert_eq(banner("x"), "== x ==")
+}

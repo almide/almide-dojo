@@ -1,0 +1,4 @@
+test "hidden: shout" {
+  assert_eq(shout("ab"), "AB!")
+  assert_eq(line("yo", "bo"), "yo, bo")
+}

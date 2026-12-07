@@ -1,0 +1,4 @@
+test "hidden: the prefix is the trimmed text or hello" {
+  assert_eq(prefix_of("  hey \n"), "hey")
+  assert_eq(prefix_of("   "), "hello")
+}

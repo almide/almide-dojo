@@ -1,0 +1,11 @@
+import env
+
+fn report(items: List[String]) -> String = "items: " + int.to_string(list.len(items))
+
+effect fn main() -> Unit = {
+  println(report(env.args()))
+}
+
+test "report counts" {
+  assert_eq(report(["a", "b"]), "items: 2")
+}

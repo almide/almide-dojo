@@ -1,0 +1,29 @@
+{
+  "group": "adds",
+  "visible_runs": [
+    {
+      "args": [],
+      "stdout": null,
+      "stdout_re": "^== build ==\\nat \\d+\\n$",
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [],
+      "stdout": null,
+      "stdout_re": "^== build ==\\nat \\d+\\n$",
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ]
+}

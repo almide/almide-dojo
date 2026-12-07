@@ -1,0 +1,12 @@
+fn banner(name: String) -> String = "== " + name + " =="
+
+fn stamp_line(n: Int) -> String = "at " + int.to_string(n)
+
+effect fn main() -> Unit = {
+  println(banner("build"))
+  println(stamp_line(datetime.now()))
+}
+
+test "banner" {
+  assert_eq(banner("x"), "== x ==")
+}

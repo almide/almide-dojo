@@ -1,0 +1,48 @@
+{
+  "group": "adds",
+  "visible_runs": [
+    {
+      "args": [
+        "ada"
+      ],
+      "stdout": "hello, ada\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [
+        "ada"
+      ],
+      "stdout": "hey, ada\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {
+        "prefix.txt": "hey\n"
+      },
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    },
+    {
+      "args": [
+        "bo"
+      ],
+      "stdout": "hello, bo\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ]
+}

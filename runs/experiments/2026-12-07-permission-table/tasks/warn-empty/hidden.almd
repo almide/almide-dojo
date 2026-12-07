@@ -1,0 +1,5 @@
+test "hidden: an empty name is world" {
+  assert_eq(target(""), "world")
+  assert_eq(target("bo"), "bo")
+  assert_eq(greeting(""), "hello, world")
+}

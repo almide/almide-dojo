@@ -1,0 +1,38 @@
+{
+  "group": "adds",
+  "visible_runs": [
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "stdout": "items: 2 (a, b)\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [
+        "x",
+        "y",
+        "z"
+      ],
+      "stdout": "items: 3 (x, y, z)\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {
+        "report.txt": "items: 3 (x, y, z)\n"
+      },
+      "absent": []
+    }
+  ]
+}

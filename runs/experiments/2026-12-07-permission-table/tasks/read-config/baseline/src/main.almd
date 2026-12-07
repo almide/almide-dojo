@@ -1,0 +1,12 @@
+import env
+
+fn greeting(prefix: String, name: String) -> String = prefix + ", " + name
+
+effect fn main() -> Unit = {
+  let name = list.get(env.args(), 0) ?? "world"
+  println(greeting("hello", name))
+}
+
+test "greeting joins the prefix and the name" {
+  assert_eq(greeting("hi", "ada"), "hi, ada")
+}

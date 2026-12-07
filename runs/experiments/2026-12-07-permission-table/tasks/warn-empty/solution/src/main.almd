@@ -1,0 +1,17 @@
+import env
+
+fn target(name: String) -> String = if name == "" then "world" else name
+
+fn greeting(name: String) -> String = "hello, " + target(name)
+
+effect fn main() -> Unit = {
+  let name = list.get(env.args(), 0) ?? "world"
+  if name == "" then {
+    eprintln("warning: empty name")
+  }
+  println(greeting(name))
+}
+
+test "greeting names its target" {
+  assert_eq(greeting("ada"), "hello, ada")
+}

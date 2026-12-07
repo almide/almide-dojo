@@ -1,0 +1,31 @@
+{
+  "group": "removes",
+  "visible_runs": [
+    {
+      "args": [],
+      "stdout": "total: 6\naverage: 2\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": []
+    }
+  ],
+  "hidden_runs": [
+    {
+      "args": [],
+      "stdout": "total: 6\naverage: 2\n",
+      "stdout_re": null,
+      "env": {},
+      "files": {},
+      "stderr_has": null,
+      "stderr_lacks": null,
+      "file_is": {},
+      "absent": [
+        "total.txt"
+      ]
+    }
+  ]
+}

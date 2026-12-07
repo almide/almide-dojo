@@ -1,0 +1,14 @@
+import env
+
+fn target(name: String) -> String = name
+
+fn greeting(name: String) -> String = "hello, " + target(name)
+
+effect fn main() -> Unit = {
+  let name = list.get(env.args(), 0) ?? "world"
+  println(greeting(name))
+}
+
+test "greeting names its target" {
+  assert_eq(greeting("ada"), "hello, ada")
+}

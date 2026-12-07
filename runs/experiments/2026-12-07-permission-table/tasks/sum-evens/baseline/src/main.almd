@@ -1,0 +1,9 @@
+fn sum(xs: List[Int]) -> Int = list.fold(xs, 0, (acc, x) => acc + x)
+
+effect fn main() -> Unit = {
+  println(int.to_string(sum([1, 2, 3, 4])))
+}
+
+test "sum" {
+  assert_eq(sum([1, 2, 3]), 6)
+}

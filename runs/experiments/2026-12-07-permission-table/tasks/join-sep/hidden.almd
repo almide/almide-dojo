@@ -1,0 +1,4 @@
+test "hidden: joined_with" {
+  assert_eq(joined_with(["x", "y"], "-"), "x-y")
+  assert_eq(joined(["a", "b"]), "a,b")
+}

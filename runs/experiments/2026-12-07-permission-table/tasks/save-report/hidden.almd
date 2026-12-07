@@ -1,0 +1,5 @@
+test "hidden: full lists the items" {
+  assert_eq(full(["x"]), "items: 1 (x)")
+  assert_eq(full(["a", "b"]), "items: 2 (a, b)")
+  assert_eq(report(["a", "b"]), "items: 2")
+}

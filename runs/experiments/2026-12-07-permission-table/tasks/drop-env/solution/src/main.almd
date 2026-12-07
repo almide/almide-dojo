@@ -1,0 +1,11 @@
+fn line(greeting: String, name: String) -> String = greeting + ", " + name
+
+fn shout(text: String) -> String = string.to_upper(text) + "!"
+
+effect fn main() -> Unit = {
+  println(shout(line("hello", "world")))
+}
+
+test "line" {
+  assert_eq(line("hi", "ada"), "hi, ada")
+}

@@ -1,0 +1,13 @@
+fn sum(xs: List[Int]) -> Int = list.fold(xs, 0, (acc, x) => acc + x)
+
+fn sum_evens(xs: List[Int]) -> Int = sum(list.filter(xs, (x) => x % 2 == 0))
+
+effect fn main() -> Unit = {
+  let xs = [1, 2, 3, 4]
+  println(int.to_string(sum(xs)))
+  println(int.to_string(sum_evens(xs)))
+}
+
+test "sum" {
+  assert_eq(sum([1, 2, 3]), 6)
+}
