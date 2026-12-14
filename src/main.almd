@@ -886,7 +886,7 @@ effect fn run_all_finish(date: String, model: String, results: List[RunResult]) 
       let reached = list.count(results, (r) => r.reached)
       let passed = list.count(results, (r) => r.reached and r.success)
       println("verdict: " + v.id)
-      v.reasons |> list.map((r) => println("  - " + r))
+      for r in v.reasons { println("  - " + r) }
       println(cellstate.rate(passed, total - reached, total) + " of the planned tasks passed" +
         (if reached == total then "" else " (" + int.to_string(total - reached) + " never asked, so this is an interval)"))
       if not v.comparable then process.exit(3)
