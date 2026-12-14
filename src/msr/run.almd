@@ -858,7 +858,7 @@ fn render_table(o: Opts, date: String, revision: String, probes: List[Probe], ta
 effect fn cmd_probe(o: Opts) -> Unit! = {
   let probes = probe_all(o.languages)!
   println("| language | toolchain |\n|---|---|")
-  probes |> list.map((pr) => println("| " + pr.plugin.display + " | " + toolchain_line(pr) + " |"))
+  for pr in probes { println("| " + pr.plugin.display + " | " + toolchain_line(pr) + " |") }
   ok(())
 }
 
@@ -889,7 +889,7 @@ effect fn cmd_run(o: Opts) -> Unit! = {
   let tasks = load_tasks(o.tasks)!
   let probes = probe_all(o.languages)!
   let available = probes |> list.filter((pr) => pr.available)
-  probes |> list.map((pr) => println((if pr.available then "measuring " else "skipping  ") + pr.plugin.display + ": " + toolchain_line(pr)))
+  for pr in probes { println((if pr.available then "measuring " else "skipping  ") + pr.plugin.display + ": " + toolchain_line(pr)) }
   guard not list.is_empty(available) else {
     println("no plugin has its toolchain: nothing to measure")
     process.exit(2)
@@ -1031,11 +1031,11 @@ effect fn cmd_verdict(o: Opts) -> Unit! = {
   // The A/B is reported, not certified here: it is a second question on the
   // same run, and its own verdict does not decide whether the table stands.
   let b_arms = all_cells |> list.filter((r) => r.condition != COND_SHIPPED) |> list.map((r) => r.condition) |> list.unique
-  b_arms |> list.map((b) => {
+  for b in b_arms {
     let abv = ab_verdict(planned, almide_arm(cells, COND_SHIPPED), almide_arm(all_cells, b), b)
     println("effect A/B (almide-dojo#2) " + COND_SHIPPED + " vs " + b + ": `" + abv.id + "`" +
       (if list.is_empty(abv.reasons) then "" else " — " + list.join(abv.reasons, "; ")))
-  })
+  }
   if v.comparable then ok(()) else process.exit(1)
 }
 
@@ -1132,7 +1132,7 @@ effect fn verify_one(pr: Probe, t: PTask, raw_dir: String) -> List[String] = {
 effect fn cmd_verify(o: Opts) -> Unit! = {
   let tasks = load_tasks(o.tasks)!
   let probes = probe_all(o.languages)!
-  probes |> list.map((pr) => println((if pr.available then "verifying " else "skipping  ") + pr.plugin.display + ": " + toolchain_line(pr)))
+  for pr in probes { println((if pr.available then "verifying " else "skipping  ") + pr.plugin.display + ": " + toolchain_line(pr)) }
   let available = probes |> list.filter((pr) => pr.available)
   // A language NAMED on the command line and then not measured is a
   // failure, not a skip: `make msr-verify LANGUAGES=zig` going green
@@ -1150,7 +1150,7 @@ effect fn cmd_verify(o: Opts) -> Unit! = {
       (if list.len(available) < list.len(probes) then " (" + int.to_string(list.len(probes) - list.len(available)) + " language(s) skipped: toolchain missing)" else ""))
     ok(())
   } else {
-    problems |> list.map((p) => println("PROBLEM " + p))
+    for p in problems { println("PROBLEM " + p) }
     println("verify: " + int.to_string(list.len(problems)) + " problem(s)")
     process.exit(1)
   }
