@@ -10,4 +10,4 @@
 
 [compiler]
 repo = "github.com/almide/almide"
-ref = "v0.69.0"  # 2026-11-06: latest final release; dialect epoch 15 (the stdlib rename and reshape) — the task bank, the harness and the reference solutions are migrated to it
+ref = "v0.72.0-rc4"  # 2026-12-19: the release with the let-in diagnostics (#5532) and Bytes 2.0, so the cross-language lane measures them
