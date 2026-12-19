@@ -23,10 +23,14 @@ conditions="${7:-}"
 pin=$(sed -nE 's/^ref *= *"([^"]+)".*/\1/p' almide-pin.toml)
 [ -n "$pin" ] || { echo "almide-pin.toml has no [compiler] ref" >&2; exit 1; }
 want="almide ${pin#v}"
+case "$pin" in
+  *-rc*) base=${pin#v}; want_rc="almide ${base%%-rc*} (release, $(git ls-remote https://github.com/almide/almide "refs/tags/$pin" "refs/tags/$pin^{}" | tail -n1 | cut -c1-9))" ;;
+  *) want_rc="" ;;
+esac
 export PATH="$HOME/.local/bin:$PATH"
 # From 0.63.0 the first line carries the build ("almide 0.63.0 (release, <sha>)") and a
 # second line names the verifier; a local dev build ("(dev)") is NOT the pinned release.
-pinned() { case "$(almide --version 2>/dev/null | head -n1)" in "$want"|"$want (release, "*) return 0;; *) return 1;; esac; }
+pinned() { case "$(almide --version 2>/dev/null | head -n1)" in "$want"|"$want (release, "*) return 0;; "$want_rc"*) [ -n "$want_rc" ] && return 0;; *) return 1;; esac; }
 if ! command -v almide >/dev/null 2>&1 || ! pinned; then
   echo "installing the pinned compiler $pin (tools/install.sh)" >&2
   curl -fsSL https://raw.githubusercontent.com/almide/almide/main/tools/install.sh | sh -s -- "$pin" >&2
