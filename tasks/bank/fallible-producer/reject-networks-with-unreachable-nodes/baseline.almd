@@ -36,11 +36,11 @@ fn relax(dist: Map[String, Int], links: List[Link]) -> Map[String, Int] =
     let via_a = map.get(d, l.a) |> option.map((x) => x + l.ms)
     let via_b = map.get(d, l.b) |> option.map((x) => x + l.ms)
     let d1 = match via_a {
-      some(x) if x < (map.get(d, l.b) ?? x + 1) => map.set(d, l.b, x),
+      some(x) if x < ((map.get(d, l.b) ?? x) + 1) => map.set(d, l.b, x),
       _ => d,
     }
     match via_b {
-      some(x) if x < (map.get(d1, l.a) ?? x + 1) => map.set(d1, l.a, x),
+      some(x) if x < ((map.get(d1, l.a) ?? x) + 1) => map.set(d1, l.a, x),
       _ => d1,
     }
   })

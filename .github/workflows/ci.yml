@@ -25,7 +25,7 @@ jobs:
           PIN=$(sed -nE 's/^ref *= *"([^"]+)".*/\1/p' almide-pin.toml)
           curl -fsSL https://raw.githubusercontent.com/almide/almide/main/tools/install.sh | sh -s -- "$PIN"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          GOT=$("$HOME/.local/bin/almide" --version | head -n1); [[ "$GOT" == "almide ${PIN#v}" || "$GOT" == "almide ${PIN#v} (release, "* ]]
+          GOT=$("$HOME/.local/bin/almide" --version | head -n1); [[ "$GOT" == "almide ${PIN#v}" || "$GOT" == "almide ${PIN#v} (release, "* || ( "$PIN" == *-rc* && "$GOT" == "almide $(p=${PIN#v}; echo "${p%%-rc*}") (release, $(git ls-remote https://github.com/almide/almide "refs/tags/$PIN" "refs/tags/$PIN^{}" | tail -n1 | cut -c1-9))" ) ]]
 
       # almide.lock pins almai to the commit the harness was written against.
       # `almide test` resolves dependencies on every parallel test thread and
