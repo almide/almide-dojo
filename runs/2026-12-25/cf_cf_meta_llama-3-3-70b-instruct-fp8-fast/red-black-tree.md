@@ -1,0 +1,369 @@
+# red-black-tree
+
+- **model**: `cf:@cf/meta/llama-3.3-70b-instruct-fp8-fast`
+- **state**: `measured`
+- **success**: no
+- **retries**: 3
+- **category**: parse-error
+
+## Attempts
+
+### Attempt 1 (FAIL)
+
+```almide
+type Color = | Red | Black
+
+type Tree =
+  | Leaf
+  | Node(Color, Tree, Int, Tree)
+
+fn balance(color: Color, left: Tree, value: Int, right: Tree) -> Tree =
+  match (color, left, right) with
+  | (Black, Node(Red, Node(Red, a, x, b), y, c), d) =>
+    Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, d))
+  | (Black, Node(Red, a, x, Node(Red, b, y, c)), z) =>
+    Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, z))
+  | (Black, d, Node(Red, Node(Red, a, x, b), y, c)) =>
+    Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+  | (Black, d, Node(Red, a, x, Node(Red, b, y, c))) =>
+    Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+  | _ => Node(color, left, value, right)
+
+fn insert(t: Tree, v: Int) -> Tree =
+  let rec insert = (t: Tree, v: Int) -> Tree =
+    match t with
+    | Leaf => Node(Red, Leaf, v, Leaf)
+    | Node(color, left, value, right) =>
+      if v < value then
+        balance(color, insert(left, v), value, right)
+      else if v > value then
+        balance(color, left, value, insert(right, v))
+      else t
+  in
+  match insert(t, v) with
+  | Node(_, left, value, right) => Node(Black, left, value, right)
+  | Leaf => Leaf
+
+fn inorder(t: Tree) -> List[Int] =
+  match t with
+  | Leaf => []
+  | Node(_, left, value, right) =>
+    inorder(left) + [value] + inorder(right)
+
+fn height(t: Tree) -> Int =
+  match t with
+  | Leaf => 0
+  | Node(_, left, _, right) =>
+    1 + int.max(height(left), height(right))
+```
+
+**Diagnostic:**
+
+```
+error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+  --> /tmp/dojo-red-black-tree-0.almd:8:30
+  in match
+  here: match (color, left, right) with
+  hint: Write `match x { pattern => expr, ... }` — `{` after the subject, `=>` after each pattern, `}` at the end. There is no `with` and no leading `|`.
+  try:
+      match x { 1 => 2, _ => 3 }
+  |
+8 |   match (color, left, right) with
+  |                              ^^^^
+error: `let rec` is OCaml/SML syntax; Almide functions are recursive by default
+  --> /tmp/dojo-red-black-tree-0.almd:20:7
+  in let rec
+  here: let rec insert = (t: Tree, v: Int) -> Tree =
+  hint: Define recursive functions at top level: `fn name(args) -> ReturnType = body`. Almide has no `let rec` — call the fn directly, including from its own body.
+  try:
+      fn fact(n: Int) -> Int =
+          if n == 0 then 1 else n * fact(n - 1)
+   |
+20 |   let rec insert = (t: Tree, v: Int) -> Tree =
+   |       ^^^
+error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+  --> /tmp/dojo-red-black-tree-0.almd:21:13
+  in match
+  here: match t with
+  hint: Write `match x { pattern => expr, ... }` — `{` after the subject, `=>` after each pattern, `}` at the end. There is no `with` and no leading `|`.
+  try:
+      match x { 1 => 2, _ => 3 }
+   |
+21 |     match t with
+   |             ^^^^
+error: `in` does not start an expression: `let ... in <expr>` is OCaml/Haskell syntax
+  --> /tmp/dojo-red-black-tree-0.almd:29:3
+  in let ... in
+  here: in
+  hint: Almide has no `in`. Bindings are statements — one `let x = expr` per line inside a block `{ ... }` — and the block's last expression is its value. Delete the `in` and keep what follows it as the last line.
+  try:
+      {
+          let x = 1
+          let y = 2
+          x + y
+      }
+   |
+29 |   in
+   |   ^^
+error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+  --> /tmp/dojo-red-black-tree-0.almd:30:22
+  in match
+  here: match insert(t, v) with
+  hint: Write `match x { pattern => expr, ... }` — `{` after the subject, `=>` after each pattern, `}` at the end. There is no `with` and no leading `|`.
+  try:
+      match x { 1 => 2, _ => 3 }
+   |
+30 |   match insert(t, v) with
+   |                      ^^^^
+error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+  --> /tmp/dojo-red-black-tree-0.almd:35:11
+  in match
+  here: match t with
+  hint: Write `match x { pattern => expr, ... }` — `{` after the subject, `=>` after each pattern, `}` at the end. There is no `with` and no leading `|`.
+  try:
+      match x { 1 => 2, _ => 3 }
+   |
+35 |   match t with
+   |           ^^^^
+error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+  --> /tmp/dojo-red-black-tree-0.almd:41:11
+  in match
+  here: match t with
+  hint: Write `match x { pattern => expr, ... }` — `{` after the subject, `=>` after each pattern, `}` at the end. There is no `with` and no leading `|`.
+  try:
+      match x { 1 => 2, _ => 3 }
+   |
+41 |   match t with
+   |           ^^^^
+
+7 error(s) found
+FAILED: /tmp/dojo-red-black-tree-0.almd
+  parse error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+  parse error: `let rec` is OCaml/SML syntax; Almide functions are recursive by default
+  parse error: `match ... with` is OCaml/F# syntax: Almide wraps the arms in braces
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-red-black-tree-0.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
+
+### Attempt 2 (FAIL)
+
+```almide
+type Color = | Red | Black
+
+type Tree =
+  | Leaf
+  | Node(Color, Tree, Int, Tree)
+
+fn balance(color: Color, left: Tree, value: Int, right: Tree) -> Tree =
+  match (color, left, right) {
+    (Black, Node(Red, Node(Red, a, x, b), y, c), d) =>
+      Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, d))
+    (Black, Node(Red, a, x, Node(Red, b, y, c)), z) =>
+      Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, z))
+    (Black, d, Node(Red, Node(Red, a, x, b), y, c)) =>
+      Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+    (Black, d, Node(Red, a, x, Node(Red, b, y, c))) =>
+      Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+    _ => Node(color, left, value, right)
+  }
+
+fn insert(t: Tree, v: Int) -> Tree =
+  match t {
+    Leaf => Node(Red, Leaf, v, Leaf)
+    Node(color, left, value, right) =>
+      if v < value then
+        balance(color, insert(left, v), value, right)
+      else if v > value then
+        balance(color, left, value, insert(right, v))
+      else t
+  } |> (x) =>
+    match x {
+      Node(_, left, value, right) => Node(Black, left, value, right)
+      Leaf => Leaf
+    }
+
+fn inorder(t: Tree) -> List[Int] =
+  match t {
+    Leaf => []
+    Node(_, left, value, right) =>
+      inorder(left) + [value] + inorder(right)
+  }
+
+fn height(t: Tree) -> Int =
+  match t {
+    Leaf => 0
+    Node(_, left, _, right) =>
+      1 + int.max(height(left), height(right))
+```
+
+**Diagnostic:**
+
+```
+error: Expected pattern at line 48:1 (got Test 'test')
+  --> /tmp/dojo-red-black-tree-1.almd:48:1
+  here: test "inorder sorted" { assert_eq(inorder(insert(insert(insert(Leaf, 5), 3), 8)), [3, 5, 8]) }
+  hint: Valid patterns: _, variable, Type(args), (a, b), [], [a, b], some(x), ok(x), err(x), none, true, false, 42, "text"
+   |
+48 | test "inorder sorted" { assert_eq(inorder(insert(insert(insert(Leaf, 5), 3), 8)), [3, 5, 8]) }
+   | ^
+
+1 error(s) found
+FAILED: /tmp/dojo-red-black-tree-1.almd
+  parse error: Expected pattern at line 48:1 (got Test 'test')
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-red-black-tree-1.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
+
+### Attempt 3 (FAIL)
+
+```almide
+type Color = | Red | Black
+
+type Tree =
+  | Leaf
+  | Node(Color, Tree, Int, Tree)
+
+fn balance(color: Color, left: Tree, value: Int, right: Tree) -> Tree =
+  match (color, left, right) {
+    (Black, Node(Red, Node(Red, a, x, b), y, c), d) =>
+      Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, d))
+    (Black, Node(Red, a, x, Node(Red, b, y, c)), z) =>
+      Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, z))
+    (Black, d, Node(Red, Node(Red, a, x, b), y, c)) =>
+      Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+    (Black, d, Node(Red, a, x, Node(Red, b, y, c))) =>
+      Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+    _ => Node(color, left, value, right)
+  }
+
+fn insert(t: Tree, v: Int) -> Tree =
+  match t {
+    Leaf => Node(Red, Leaf, v, Leaf)
+    Node(color, left, value, right) =>
+      if v < value then
+        balance(color, insert(left, v), value, right)
+      else if v > value then
+        balance(color, left, value, insert(right, v))
+      else t
+  } |> (x) =>
+    match x {
+      Node(_, left, value, right) => Node(Black, left, value, right)
+      Leaf => Leaf
+    }
+
+fn inorder(t: Tree) -> List[Int] =
+  match t {
+    Leaf => []
+    Node(_, left, value, right) =>
+      inorder(left) + [value] + inorder(right)
+  }
+
+fn height(t: Tree) -> Int =
+  match t {
+    Leaf => 0
+    Node(_, left, _, right) =>
+      1 + int.max(height(left), height(right))
+```
+
+**Diagnostic:**
+
+```
+error: Expected pattern at line 48:1 (got Test 'test')
+  --> /tmp/dojo-red-black-tree-2.almd:48:1
+  here: test "inorder sorted" { assert_eq(inorder(insert(insert(insert(Leaf, 5), 3), 8)), [3, 5, 8]) }
+  hint: Valid patterns: _, variable, Type(args), (a, b), [], [a, b], some(x), ok(x), err(x), none, true, false, 42, "text"
+   |
+48 | test "inorder sorted" { assert_eq(inorder(insert(insert(insert(Leaf, 5), 3), 8)), [3, 5, 8]) }
+   | ^
+
+1 error(s) found
+FAILED: /tmp/dojo-red-black-tree-2.almd
+  parse error: Expected pattern at line 48:1 (got Test 'test')
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-red-black-tree-2.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
+
+### Attempt 4 (FAIL)
+
+```almide
+type Color = | Red | Black
+
+type Tree =
+  | Leaf
+  | Node(Color, Tree, Int, Tree)
+
+fn balance(color: Color, left: Tree, value: Int, right: Tree) -> Tree =
+  match (color, left, right) {
+    (Black, Node(Red, Node(Red, a, x, b), y, c), d) =>
+      Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, d))
+    (Black, Node(Red, a, x, Node(Red, b, y, c)), z) =>
+      Node(Red, Node(Black, a, x, b), y, Node(Black, c, value, z))
+    (Black, d, Node(Red, Node(Red, a, x, b), y, c)) =>
+      Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+    (Black, d, Node(Red, a, x, Node(Red, b, y, c))) =>
+      Node(Red, Node(Black, d, value, a), x, Node(Black, b, y, c))
+    _ => Node(color, left, value, right)
+  }
+
+fn insert(t: Tree, v: Int) -> Tree =
+  match t {
+    Leaf => Node(Red, Leaf, v, Leaf)
+    Node(color, left, value, right) =>
+      if v < value then
+        balance(color, insert(left, v), value, right)
+      else if v > value then
+        balance(color, left, value, insert(right, v))
+      else t
+  } |> (x) =>
+    match x {
+      Node(_, left, value, right) => Node(Black, left, value, right)
+      Leaf => Leaf
+    }
+
+fn inorder(t: Tree) -> List[Int] =
+  match t {
+    Leaf => []
+    Node(_, left, value, right) =>
+      inorder(left) + [value] + inorder(right)
+  }
+
+fn height(t: Tree) -> Int =
+  match t {
+    Leaf => 0
+    Node(_, left, _, right) =>
+      1 + int.max(height(left), height(right))
+```
+
+**Diagnostic:**
+
+```
+error: Expected pattern at line 48:1 (got Test 'test')
+  --> /tmp/dojo-red-black-tree-3.almd:48:1
+  here: test "inorder sorted" { assert_eq(inorder(insert(insert(insert(Leaf, 5), 3), 8)), [3, 5, 8]) }
+  hint: Valid patterns: _, variable, Type(args), (a, b), [], [a, b], some(x), ok(x), err(x), none, true, false, 42, "text"
+   |
+48 | test "inorder sorted" { assert_eq(inorder(insert(insert(insert(Leaf, 5), 3), 8)), [3, 5, 8]) }
+   | ^
+
+1 error(s) found
+FAILED: /tmp/dojo-red-black-tree-3.almd
+  parse error: Expected pattern at line 48:1 (got Test 'test')
+note: this failure is the wasm leg's verdict; the native re-run that checks it could not build:
+  Compile error for /tmp/dojo-red-black-tree-3.almd:
+  compile failed
+
+0 via WASM, 0 via native fallback, 1 failed (of 1 files)
+
+```
